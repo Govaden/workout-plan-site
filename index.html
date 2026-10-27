@@ -630,7 +630,8 @@ function go(t){tab=t;sess=false;render()}
 var bst="ready",boff=0,BX="",BN=0,BD=-1;
 function barCtx(){return wide.matches?tab=="today":sess}
 function barOn(){var w=Math.floor(cur/3)+1;if(locked(w)||!barCtx())return false;if(bst!="ready")return true;if(boff||fin(cur)||!nextUp(cur))return false;return wide.matches?autoStage(cur)==1:stg==1}
-function barUpd(){var on=barOn();$("#tb").hidden=!on;document.body.classList.toggle("bset",on&&bst=="set");if(on)clock()}
+function navSave(){sp("gp-nav",{t:Date.now(),tab:tab,sess:sess,stg:stg,cur:cur,lift:lift,b:{st:bst,x:BX,n:BN,d:BD,tm:tm,ps:ps}})}
+function barUpd(){var on=barOn();$("#tb").hidden=!on;document.body.classList.toggle("bset",on&&bst=="set");if(on)clock();navSave()}
 function clock(){var m=Math.floor(tm/60),s=tm%60,nx=nextUp(cur),cp,nb=$("#tnb"),sn=nx&&nx.id==BX;
 $("#tm").textContent=m+":"+(s<10?"0":"")+s;
 cp=ps?"пауза":bst=="set"?"подход "+(nx?nx.m+1:BN)+(nx?" · "+nx.name:""):bst=="rest"?"отдых после подхода "+BN+(nx&&!sn?" · далее "+nx.name:""):bst=="over"?"отдых закончен"+(sn?" · подход "+(nx.m+1):nx?" · далее "+nx.name:""):"готовы к подходу "+(nx?nx.m+1:1)+(nx?" · "+nx.name:"");
@@ -691,7 +692,7 @@ else if(a=="th"){ti=+t.dataset.v;sth();render(true)}
 else if(a=="ui"){ui=+t.dataset.v;sui();render(true)}
 else if(a=="rt"){RS[t.dataset.g]=+t.dataset.v;sp("gp-rest",RS);render(true)}
 else if(a=="lift"){lift=t.dataset.e;render()}
-else if(a=="tp"){ps=ps?0:1;clock()}
+else if(a=="tp"){ps=ps?0:1;clock();navSave()}
 else if(a=="fn"){var fk=key(cur,"fin"),fv=ld(fk).v?0:1;sv(fk,{v:fv});var tk2=key(cur,"tm"),tv=ld(tk2);if(fv&&tmOn(tv)&&tv.d==null){tv.d=tmEl(tv);tv.s=0;sv(tk2,tv)}else if(!fv&&tv.d!=null){tv.a=tv.d;tv.s=0;delete tv.d;sv(tk2,tv)}render(true)}
 else if(a=="ss"){var sk=key(cur,"tm");if(!tmOn(ld(sk))){sv(sk,{s:Date.now()});render(true)}}
 else if(a=="sr"){sv(key(cur,"tm"),{});render(true)}
@@ -720,8 +721,11 @@ if(t.id=="bw"){var b=gv(t.value);if(b>20&&b<300){BW=b;sp("gp-bw",{v:b})}t.value=
 if(t.dataset.n){sv(t.dataset.n,{t:t.value});var dp=$("#dp");if(dp)dp.textContent=dayText(cur)||"Пока нет записей."}else if(t.tagName=="INPUT"&&t.dataset.k){var s=ld(t.dataset.k);s.w=t.value;sv(t.dataset.k,s)}});
 function sth(){var m=TH[ti],h=document.documentElement;if(m=="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",m);sp("gp-th",{v:ti});var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=getComputedStyle(h).getPropertyValue("--bg").trim()||"#e9ebee"}
 function sui(){document.documentElement.style.setProperty("--ui",ui);sp("gp-ui",{v:ui})}
+document.addEventListener("visibilitychange",function(){if(document.hidden)navSave()});addEventListener("pagehide",navSave);
 try{wide.addEventListener("change",function(){render()})}catch(x){try{wide.addListener(function(){render()})}catch(y){}}
 (function(){var n=new Date();n.setHours(0,0,0,0);cur=35;for(var i=0;i<36;i++){if(dt(i)>=n){cur=i;break}}if(locked(Math.floor(cur/3)+1))cur=firstOpen();
+var nv=lp("gp-nav"),now=Date.now();if(nv.t&&now>=nv.t&&now-nv.t<216e5&&nv.cur>=0&&nv.cur<36&&NAV.some(function(z){return z[0]==nv.tab})&&!locked(Math.floor(nv.cur/3)+1)){cur=nv.cur|0;tab=nv.tab;sess=!!nv.sess;stg=nv.stg>=0&&nv.stg<=2?nv.stg|0:1;if(typeof nv.lift=="string")lift=nv.lift;var b=nv.b,el=Math.floor((now-nv.t)/1000);
+if(b&&b.d==cur&&isFinite(b.tm)&&(b.st=="set"||b.st=="rest"||b.st=="over")){ps=b.ps?1:0;if(b.st=="set"){bst="set";tm=Math.max(0,b.tm+(ps?0:el))}else if(b.st=="rest"){tm=b.tm-(ps?0:el);if(tm<=0){bst="over";tm=0;ps=0}else bst="rest"}else{bst="over";tm=0;ps=0}BX=String(b.x||"");BN=b.n|0;BD=cur;if(bst=="set"||bst=="rest")iv=setInterval(tick,1000)}}
 var u=lp("gp-ui").v;if(u>=0.85&&u<=1.3)ui=u;var r=lp("gp-rest");if(r.a)RS.a=r.a;if(r.m)RS.m=r.m;var b0=lp("gp-bw").v;if(b0>20&&b0<300)BW=b0;ti=lp("gp-th").v||0;if(ti<0||ti>4)ti=0;sth();sui();if(lp("gp-sb").v)document.body.classList.add("nosb");render()})();
 (async function(){
 var v="dev";
