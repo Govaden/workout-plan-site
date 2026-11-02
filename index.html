@@ -576,6 +576,7 @@ var wu=cnt(key(cur,"wu")),dn=[wu>=5,d>=n,cnt(key(cur,"st"))>=6];
 ["Разминка","Основная","Растяжка"].forEach(function(l,i){h+='<button data-a="stg" data-s="'+i+'" class="'+(i==stg?'on':dn[i]?'dn':'')+'" aria-pressed="'+(i==stg)+'"><b>'+(dn[i]&&i!=stg?"✓":i+1)+'</b>'+l+'</button>'});
 h+='</div>'+(stg==0?secWarm(0):stg==1?secMain():secStretch(0))+'</div>';
 if(stg==0)h+='<div class="cta"><button class="btn lg" data-a="stg" data-s="1">Начать основную часть</button></div>';
+if(stg==1&&!nextUp(cur))h+='<div class="cta"><button class="btn lg" data-a="stg" data-s="2">Перейти к растяжке</button></div>';
 if(stg==2)h+='<div class="cta"><button class="btn lg" data-a="fn">'+(fd(cur)?"Тренировка завершена ✓":"Завершить тренировку")+'</button></div>';
 return h}
 /* ---------- plan ---------- */
@@ -698,7 +699,7 @@ else if(a=="ss"){var sk=key(cur,"tm");if(!tmOn(ld(sk))){sv(sk,{s:Date.now()});re
 else if(a=="sr"){sv(key(cur,"tm"),{});render(true)}
 else if(a=="tn"){var nx=nextUp(cur);
 if(bst=="ready"){if(nx)work()}
-else if(bst=="set"){if(nx){var kk=key(cur,nx.id),o=ld(kk),mn=false;o.d=o.d||{};o.d[nx.m]=true;sv(kk,o);S(cur%2?"B":"A",cur).forEach(function(r){if(r[0]==nx.id)mn=!!r[1]});render(true);rest(mn?RS.m:RS.a,nx.id,nx.m+1)}}
+else if(bst=="set"){if(nx){var kk=key(cur,nx.id),o=ld(kk),mn=false;o.d=o.d||{};o.d[nx.m]=true;sv(kk,o);S(cur%2?"B":"A",cur).forEach(function(r){if(r[0]==nx.id)mn=!!r[1]});if(nextUp(cur)){render(true);rest(mn?RS.m:RS.a,nx.id,nx.m+1)}else{barRst();render(true)}}}
 else if(nx&&nx.id==BX)work();
 else{barRst();if(nx){var fe=document.getElementById("ex-"+nx.id);if(fe)fe.scrollIntoView({block:"start",behavior:"smooth"})}barUpd()}}
 else if(a=="us"){var uk=t.dataset.k,uo=ld(uk),ul=-1,um;for(um in uo.d||{})if(uo.d[um]&&+um>ul)ul=+um;if(ul>=0){delete uo.d[ul];sv(uk,uo);barRst();if(t.dataset.e){pk=t.dataset.e;pkd=cur}render(true)}}
