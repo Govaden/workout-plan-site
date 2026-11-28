@@ -376,7 +376,7 @@ lr:["Подъём ног лёжа","Лягте на спину, поясница
 sp:["Боковая планка","Опора на предплечье под плечом, тело в одну линию от головы до стоп. Поднимите таз и держите, не заваливаясь вперёд или назад.","side plank form","2 x 20-30 с на сторону"],
 bd:["Птица-собака","Стойка на четвереньках, спина ровная. Одновременно вытяните противоположные руку и ногу, без прогиба в пояснице.","bird dog exercise form","2 x 8 на сторону"],
 gb:["Ягодичный мостик","Лёжа на спине, стопы на ширине таза. Поднимайте таз, сжимая ягодицы, до прямой линии от плеч до коленей, без прогиба в пояснице. Можно держать блин или гантель на тазу.","glute bridge form"],
-he:["Гиперэкстензия","Упор бёдрами в подушку, руки на груди. Опускайтесь с ровной спиной и поднимайтесь до прямой линии с ногами, без прогиба в пояснице.","back extension hyperextension form"],
+he:["Гиперэкстензия","Упор бёдрами в подушку, блин прижат к груди скрещёнными руками (его вес записывайте в поле «Вес»). Опускайтесь с ровной спиной и поднимайтесь до прямой линии с ногами, без прогиба в пояснице.","back extension hyperextension form"],
 rf:["Разведения гантелей в наклоне","Наклон вперёд, спина ровная, лёгкие гантели. Разводите руки в стороны до линии спины, сводя лопатки. Вес лёгкий, без рывков.","bent over dumbbell reverse fly form","2 x 12-15"],
 sr:["Тяга блока сидя","Сядьте, спина ровная, колени слегка согнуты. Тяните рукоять к животу, сводя лопатки, не раскачивайтесь корпусом.","seated cable row form","2 x 12-15"]};
 var F={
@@ -419,7 +419,7 @@ var ST=[["sc","Растяжка груди, руки сцеплены за сп�
 var W=[["wa","Круговые движения руками","10 повторов"],["bp","Разведение резинки в стороны","10–15 повторов"],["wp","Лопаточные отжимания","10 повторов"],["wt","Повороты грудного отдела","5–6 на сторону"]];
 var NW=["sp","pl","db","lr"];
 var V={A:[["sq",1],["bn",1],["rw",1],["lc|gb|he"],["fp|rf|sr"],["cc|lr|db"],["sp|pp|pl"]],B:[["sq",1],["op",1],["rd",1],["pd"],["fp|rf|sr"],["lr|db|cc"],["pl|sp|pp"]],A2:[["sq",1],["bn",1],["rw",1],["fp|rf|sr"],["sp|pp|pl"],["lc|gb|he"],["cc|lr|db"]]};
-function S(t,i){var w0=Math.floor(i/3),v=Math.floor(w0/2)%3;return V[t=="A"&&w0>=2?"A2":t].map(function(r){var o=r[0].split("|");return [o[v]||o[0],r[1]]})}
+function S(t,i){var w0=Math.floor(i/3),v=Math.floor(w0/2)%3,b5=t=="A"&&(w0==8||w0==9);return V[t=="A"&&w0>=2?"A2":t].map(function(r){var o=r[0].split("|"),id=o[v]||o[0];return b5&&id=="gb"?["he",r[1],"3 x 10-12"]:[id,r[1]]})}
 var T={t:"Неделя 1: тест",m:"2 x 5",a:"2 x 10",n:"Начните с лёгких весов и осваивайте технику. Добавляйте вес каждый подход, пока 5 повторов не станут тяжёлыми, но с запасом 2-3 повтора. Запишите этот вес: он станет стартовым."},
 L={t:"Линейная прогрессия",m:"3 x 5",a:"3 x 8-12",n:"Все подходы чистые - добавьте 2,5 кг к основным упражнениям на следующей тренировке (1-2 кг на гантелях). Два срыва подряд - снизьте вес на 10% и снова наращивайте."},
 D={t:"Неделя разгрузки",m:"3 x 5",a:"2 x 10",n:"Возьмите около 85% от последних весов. Цель - восстановиться."},
@@ -455,7 +455,9 @@ if(matchMedia("(prefers-reduced-motion:reduce)").matches){figs.forEach(function(
 (function L(ts){figs.forEach(function(f){pose(f,ts/1000)});raf=requestAnimationFrame(L)})(0)}
 var REC={2:{sq:"стартовый вес из недели 1, +2,5 кг, когда все подходы чистые",bn:"45 кг",rw:"10 кг",op:"8 кг, 3 x 5; пробуйте 9-10 кг, только если все подходы чистые",rd:"50 кг",pd:"40 кг, 3 x 8-12, +2,5 кг после 3 x 12",fp:"15 кг, 2 x 12-15, медленно, локти вверх",cc:"лёгкий вес, скругляй поясницу, а не тяни руками",sp:"10-15 с на сторону, добавляй по 5 с",lr:"если ноги не идут прямыми, сгибай колени",pl:"20-30 с с идеальной формой"},
 d8:{sq:"60 кг",bn:"47,5 кг",rw:"11-12 кг",gb:"20 кг, +5 кг за тренировку",rf:"6 кг, пока не получится 2 x 15, затем 7-8 кг",pp:"10 кг, +2,5 кг, если было легко"},
-d9:{sq:"60 кг, если четверг был чистым, иначе 57,5 кг",op:"9 кг, если есть, иначе 8 кг",rd:"55 кг",pd:"40 кг, 3 x 8-12, +2,5 кг только после 3 x 12 во всех подходах",rf:"6 кг",db:"3 x 8 на сторону",sp:"30-40 с на сторону, +5 с за тренировку"}};
+d9:{sq:"60 кг, если четверг был чистым, иначе 57,5 кг",op:"9 кг, если есть, иначе 8 кг",rd:"55 кг",pd:"40 кг, 3 x 8-12, +2,5 кг только после 3 x 12 во всех подходах",rf:"6 кг",db:"3 x 8 на сторону",sp:"30-40 с на сторону, +5 с за тренировку"},
+9:{he:"блин 5 кг у груди; когда все 3 подхода по 12 чистые, переходите на 10 кг"},
+10:{he:"блин 5 кг у груди; когда все 3 подхода по 12 чистые, переходите на 10 кг"}};
 var cur=0,tab="today",sess=false,stg=1,tm=0,iv=0,ps=0,TH=["auto","light","dark","red","gold"],TN=[["Авто",["#e9ebee","#0e1013","#f2c200"]],["Светлая",["#e9ebee","#fff","#f2c200"]],["Тёмная",["#0e1013","#1a1d22","#f2c200"]],["Чёрно-красная",["#0a0a0a","#e5202c","#fff"]],["Синяя с золотом",["#f4f6fb","#12307f","#f5c518"]]],ti=0,ui=1,RS={a:75,m:150},lift="",VER="-",$=function(s){return document.querySelector(s)},wide=matchMedia("(min-width:1000px)");
 function dt(i){var w=Math.floor(i/3);return new Date(2026,9,3+w*7+(w?[0,3,5]:[1,3,5])[i%3])}
 function wd(d){return d.toLocaleDateString("ru-RU",{weekday:"short"})}
@@ -472,7 +474,7 @@ function sv(k,v){var n=Date.now();GS[k]=v;GS["m|t"]=n;(GS["m|ts"]=GS["m|ts"]||{}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function gv(s){var n=parseFloat(String(s==null?"":s).replace(",","."));return isNaN(n)?0:n}
 function fm(n){return String(Math.round(n*10)/10).replace(".",",")}
-function nT(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),n=0;S(t,i).forEach(function(r){n+=parseInt(EX[r[0]][3]||(r[1]?p.m:p.a))||3});return n}
+function nT(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),n=0;S(t,i).forEach(function(r){n+=parseInt(r[2]||EX[r[0]][3]||(r[1]?p.m:p.a))||3});return n}
 function nD(i){var t=i%2?"B":"A",n=0;S(t,i).forEach(function(r){var d=ld(key(i,r[0])).d,m;for(m in d||{})if(d[m])n++});return n}
 function cnt(k){var d=ld(k).d,c=0,m;for(m in d||{})if(d[m])c++;return c}
 function fin(i){return !!ld(key(i,"fin")).v||nD(i)>=nT(i)}
@@ -507,8 +509,8 @@ e:'<section class="card" style="padding:0;overflow:hidden"><h2 style="padding:16
 function fHM(s){return Math.floor(s/3600)+" ч "+Math.floor(s%3600/60)+" мин"}
 function prevW(id){for(var q=cur-1;q>=0;q--){var z=ld(key(q,id)).w;if(z)return z}return ""}
 var pk="",pkd=-1;
-function nextUp(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),L=S(t,i),x,r,e,n,s,m,o,q=null;for(x=0;x<L.length;x++){r=L[x];e=EX[r[0]];n=parseInt(e[3]||(r[1]?p.m:p.a))||3;s=ld(key(i,r[0])).d||{};for(m=0;m<n;m++)if(!s[m]){o={id:r[0],m:m,name:e[0]};if(pkd==i&&pk==r[0])return o;if(!q)q=o;break}}return q}
-function exInfo(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),a=[];S(t,i).forEach(function(r){var e=EX[r[0]],sc=e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,s=ld(key(i,r[0])).d||{},d=0,m;for(m=0;m<n;m++)if(s[m])d++;a.push({id:r[0],name:e[0],sc:sc,n:n,d:d})});return a}
+function nextUp(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),L=S(t,i),x,r,e,n,s,m,o,q=null;for(x=0;x<L.length;x++){r=L[x];e=EX[r[0]];n=parseInt(r[2]||e[3]||(r[1]?p.m:p.a))||3;s=ld(key(i,r[0])).d||{};for(m=0;m<n;m++)if(!s[m]){o={id:r[0],m:m,name:e[0]};if(pkd==i&&pk==r[0])return o;if(!q)q=o;break}}return q}
+function exInfo(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),a=[];S(t,i).forEach(function(r){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,s=ld(key(i,r[0])).d||{},d=0,m;for(m=0;m<n;m++)if(s[m])d++;a.push({id:r[0],name:e[0],sc:sc,n:n,d:d})});return a}
 function autoStage(i){var d=nD(i);if(d>=nT(i)&&d>0)return 2;if(d==0&&cnt(key(i,"wu"))<5)return 0;return 1}
 function hdc(n,e,ti){var p=NAV.filter(function(x){return x[0]==n})[0][2];return '<header class="hdc"><span class="hi">'+ic(p)+'</span><div><div class="eb">'+e+'</div><h1>'+ti+'</h1></div></header>'}
 function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'}
@@ -538,7 +540,7 @@ if(w2){h+='<div class="cols"><div class="main"><div class="hd"><h2>'+(kd=="open"
 else{h+='<div class="hd"><h2>Тренировка '+t+'</h2>'+(lk?'<span class="mu sm">Только просмотр</span>':'<button class="mu sm" data-a="open" data-s="0" style="font-weight:600;color:var(--tx)">Разминка</button>')+'</div><div class="rows">';
 var wu=cnt(key(cur,"wu")),R=function(cls,dat,cu,inner,eid){return lk?'<div class="row lk0">'+inner+'</div>':'<button class="row'+cls+'" data-a="open" data-s="'+dat+'"'+(eid?' data-e="'+eid+'"':'')+(cu?' data-cur="1"':'')+'>'+inner+'</button>'};
 var cw=cs&&cs.k=="wu";h+=R(cw?' cur':wu>=5?' dn':'',0,cw,thumb("wa","")+'<span class="n">Разминка: кардио и плечи</span><span class="s">'+(wu>=5?(KD?"≈ "+k5(KD.wu)+" ккал":"Готово"):wu?wu+" из 5":cw?"Сейчас":"5 мин")+'</span>');
-var p2=ph(w);S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=e[3]||(r[1]?p2.m:p2.a),nn=parseInt(sc)||3,dn=cnt(key(cur,r[0])),cu=!!(cs&&cs.k=="ex"&&cs.id==r[0]);h+=R(cu?' cur':dn>=nn?' dn':'',1,cu,thumb(r[0],ix+1)+'<span class="n">'+e[0]+'</span><span class="s">'+(dn>=nn?(KD?"≈ "+k5(KD.ex[r[0]])+" ккал":"Готово"):dn?dn+" из "+nn:cu?"Сейчас":sc)+'</span>',r[0])});
+var p2=ph(w);S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p2.m:p2.a),nn=parseInt(sc)||3,dn=cnt(key(cur,r[0])),cu=!!(cs&&cs.k=="ex"&&cs.id==r[0]);h+=R(cu?' cur':dn>=nn?' dn':'',1,cu,thumb(r[0],ix+1)+'<span class="n">'+e[0]+'</span><span class="s">'+(dn>=nn?(KD?"≈ "+k5(KD.ex[r[0]])+" ккал":"Готово"):dn?dn+" из "+nn:cu?"Сейчас":sc)+'</span>',r[0])});
 var st=cnt(key(cur,"st")),cst=cs&&cs.k=="st";h+=R(cst?' cur':st>=6?' dn':'',2,cst,thumb("sc","")+'<span class="n">Растяжка: 6 упражнений</span><span class="s">'+(st>=6?(KD?"≈ "+k5(KD.st)+" ккал":"Готово"):st?st+" из 6":cst?"Сейчас":"~5 мин")+'</span>')+'</div>'}
 return h+'</div>'}
 /* ---------- stages ---------- */
@@ -560,7 +562,7 @@ h+='<section class="card"><h3>Итоги этой тренировки</h3><p>Т
 if(all)h+='<button class="btn lg" data-a="fn">'+(fd(cur)?"Тренировка завершена ✓":"Завершить тренировку")+'</button>';
 return h}
 function secMain(ro){var w=Math.floor(cur/3)+1,t=cur%2?"B":"A",p=ph(w),nx=nextUp(cur),h="",kdd=!ro&&fin(cur)?kcDay(cur):null;
-S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,k=key(cur,r[0]),s=ld(k),pv=prevW(r[0]),q=encodeURIComponent(e[2]),cu=nx&&nx.id==r[0],rc=(REC["d"+cur]&&REC["d"+cur][r[0]])||(REC[w]&&REC[w][r[0]]);
+S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,k=key(cur,r[0]),s=ld(k),pv=prevW(r[0]),q=encodeURIComponent(e[2]),cu=nx&&nx.id==r[0],rc=(REC["d"+cur]&&REC["d"+cur][r[0]])||(REC[w]&&REC[w][r[0]]);
 h+='<section class="card ex'+(cu&&!ro?' cur':'')+'" id="ex-'+r[0]+'"><div class="eh"><h3>'+e[0]+'</h3><span class="sc">'+sc+(kdd?' <span class="kc">· ≈ '+k5(kdd.ex[r[0]])+' ккал</span>':'')+'</span></div>'+fig(r[0])+'<div class="ep"><p title="'+esc(e[1])+'">'+e[1]+'</p>'+(rc?'<p><b>Рекомендация:</b> '+rc+'</p>':'')+(r[1]?'<p><b>Набор веса:</b> '+(ix==0?'пустой гриф x 10, 50% рабочего веса x 5, 70% рабочего веса x 3, 85% рабочего веса x 1.':'50% рабочего веса x 5, 75% рабочего веса x 3.')+'</p>':'')+(['sq','bn','rd'].indexOf(r[0])>=0?'<p><b>Вес записывайте вместе с грифом (20 кг).</b></p>':'')+'</div><div class="ef"><div class="sc2"><div class="sets">';
 var lastd=-1,dc=0;for(var m=0;m<n;m++){var on=s.d&&s.d[m];if(on){lastd=m;dc++}h+='<span class="b'+(on?' d':'')+(!ro&&nx&&nx.id==r[0]&&nx.m==m?' nx':'')+'" role="img" aria-label="Подход '+(m+1)+(on?', выполнен':'')+'">'+(m+1)+'</span>'}
 h+='</div>'+(!ro&&!cu&&dc<n&&barCtx()&&!locked(w)?'<button class="ud sw" data-a="pk" data-e="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 4v14M7 4L3 8M7 4l4 4M17 20V6M17 20l-4-4M17 20l4-4"/></svg>Делать это упражнение сейчас</button>':'')+(!ro&&lastd>=0?'<button class="ud" data-a="us" data-k="'+k+'" data-e="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>Отменить подход '+(lastd+1)+'</button>':'')+'</div>';
@@ -653,7 +655,7 @@ function tmv(){var el=$("#sw");if(!el)return;var t=ld(key(cur,"tm"));if(t.d!=nul
 setInterval(tmv,1000);
 /* ---------- export / import ---------- */
 function dayText(i){var t=i%2?"B":"A",w=Math.floor(i/3)+1,p=ph(w),Q=[];
-S(t,i).forEach(function(r){var e=EX[r[0]],s=ld(key(i,r[0])),c=0,m;for(m in s.d||{})if(s.d[m])c++;if(c||s.w)Q.push(" - "+e[0]+" (план "+(e[3]||(r[1]?p.m:p.a))+"): выполнено "+c+" подх."+(s.w&&NW.indexOf(r[0])<0?", вес "+s.w+" кг":""))});
+S(t,i).forEach(function(r){var e=EX[r[0]],s=ld(key(i,r[0])),c=0,m;for(m in s.d||{})if(s.d[m])c++;if(c||s.w)Q.push(" - "+e[0]+" (план "+(r[2]||e[3]||(r[1]?p.m:p.a))+"): выполнено "+c+" подх."+(s.w&&NW.indexOf(r[0])<0?", вес "+s.w+" кг":""))});
 NT.forEach(function(q,ni){var nt=ld(key(i,q[0])).t;if(nt)Q.push(" Заметка ("+["разминка","основная часть","растяжка"][ni]+"): "+nt)});
 var ts=tmDur(ld(key(i,"tm")));if(ts>=60)Q.push(" Время тренировки: "+Math.round(ts/60)+" мин");
 var kd=kcDay(i);if(kd.total>0)Q.push(" Калории: ≈ "+k5(kd.total)+" ккал");
