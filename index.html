@@ -651,10 +651,11 @@ function work(){bst="set";tm=0;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterva
 function rest(s,id,n){bst="rest";BX=id;BN=n;tm=s;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd()}
 function tmOn(t){return !!t.s||t.a!=null}
 function tmEl(t){return(t.a||0)+(t.s?Math.max(0,Math.floor((Date.now()-t.s)/1000)):0)}
-function tmSync(){var onS=sess&&!wide.matches,i,k,t;for(i=0;i<NS;i++){k=key(i,"tm");t=ld(k);if(t.s&&t.d==null&&!(onS&&i==cur)){t.a=tmEl(t);t.s=0;sv(k,t)}}
+function tmSync(){var onS=sess&&!wide.matches,i,k,t;for(i=0;i<NS;i++){k=key(i,"tm");t=tmFix(k,ld(k));if(t.s&&t.d==null&&!(onS&&i==cur)){t.a=tmEl(t);t.s=0;sv(k,t)}}
 if(onS){k=key(cur,"tm");t=ld(k);if(!t.s&&t.a!=null&&t.d==null&&!fd(cur)){t.s=Date.now();sv(k,t)}}}
 function tmNote(i){var t=ld(key(i,"tm"));if(wide.matches||t.s||t.a==null||t.d!=null||fd(i))return"";return '<div class="tpn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><div><b>Таймер тренировки на паузе · '+fT(tmEl(t))+'</b><span>Он снова пойдёт, когда вы вернётесь на экран тренировки.</span></div></div>'}
-function tmv(){var el=$("#sw");if(!el)return;var k=key(cur,"tm"),t=ld(k),nw=Date.now();if(t.s&&t.d==null&&nw<t.s){t.a=tmv.i===cur&&tmv.v!=null?tmv.v:(t.a||0);t.s=nw;sv(k,t)}if(t.d!=null)el.textContent="⏱ "+fT(t.d);else if(tmOn(t)){tmv.i=cur;tmv.v=tmEl(t);el.textContent="⏱ "+fT(tmv.v)}}
+function tmFix(k,t){var nw=Date.now();if(!t.s||t.d!=null||nw>=t.s)return t;var L=lp("gp-swv");t.a=L.k==k&&L.s==t.s&&L.v>=0?L.v:(t.a||0);t.s=nw;sv(k,t);return t}
+function tmv(){var el=$("#sw");if(!el)return;var k=key(cur,"tm"),t=tmFix(k,ld(k));if(t.d!=null)el.textContent="⏱ "+fT(t.d);else if(tmOn(t)){var v=tmEl(t);if(t.s)sp("gp-swv",{k:k,s:t.s,v:v});el.textContent="⏱ "+fT(v)}}
 setInterval(tmv,1000);
 /* ---------- export / import ---------- */
 function dayText(i){var t=i%2?"B":"A",w=Math.floor(i/3)+1,p=ph(w),Q=[];
@@ -672,7 +673,7 @@ function dl(){var b=new Blob([pack()],{type:"application/json"}),a=document.crea
 function todayIdx(){var n=new Date();n.setHours(0,0,0,0);var c=NS-1;for(var i=0;i<NS;i++){if(dt(i)>=n){c=i;break}}return locked(Math.floor(c/3)+1)?firstOpen():c}
 function mergeIn(txt){var o;try{o=JSON.parse(txt)}catch(x){return "Ошибка: это не файл с данными."}
 if(!o||o.app!=="strength-plan"||!o.data||typeof o.data!=="object")return "Ошибка: неизвестный формат данных.";
-var had=Object.keys(GS).some(function(x){return /^gp\|\d/.test(x)}),d=o.data,rts=d["m|ts"]&&typeof d["m|ts"]==="object"?d["m|ts"]:{},lts=GS["m|ts"]=GS["m|ts"]||{},n=0,k;
+var had=false,q;for(q=0;q<NS&&!had;q++)had=fd(q)||nD(q)>0||cnt(key(q,"wu"))>0||cnt(key(q,"st"))>0;var d=o.data,rts=d["m|ts"]&&typeof d["m|ts"]==="object"?d["m|ts"]:{},lts=GS["m|ts"]=GS["m|ts"]||{},n=0,k;
 for(k in d){if(!/^gp\|\d{1,2}\|[a-z]{2,4}\d?$/.test(k)||+k.split("|")[1]>35||!d[k]||typeof d[k]!=="object")continue;
 var r=+rts[k]||0,l=+lts[k]||0;if(!(k in GS)||r>l){GS[k]=d[k];lts[k]=r;n++}}
 GS["m|t"]=Date.now();pl();if(n&&!had)cur=todayIdx();var msg=n?"Импортировано записей: "+n:"Новых данных нет: всё уже актуально.";render(true);var io=$("#io");if(io)io.textContent=msg;return msg}
@@ -700,7 +701,7 @@ else if(a=="ui"){ui=+t.dataset.v;sui();render(true)}
 else if(a=="rt"){RS[t.dataset.g]=+t.dataset.v;sp("gp-rest",RS);render(true)}
 else if(a=="lift"){lift=t.dataset.e;render()}
 else if(a=="tp"){ps=ps?0:1;if(!ps)anc();clock();navSave()}
-else if(a=="fn"){var fk=key(cur,"fin"),fv=ld(fk).v?0:1;sv(fk,{v:fv});if(fv)barRst();var tk2=key(cur,"tm"),tv=ld(tk2);if(fv&&tmOn(tv)&&tv.d==null){tv.d=tmEl(tv);tv.s=0;sv(tk2,tv)}else if(!fv&&tv.d!=null){tv.a=tv.d;tv.s=0;delete tv.d;sv(tk2,tv)}render(true)}
+else if(a=="fn"){var fk=key(cur,"fin"),fv=ld(fk).v?0:1;sv(fk,{v:fv});if(fv)barRst();var tk2=key(cur,"tm"),tv=tmFix(tk2,ld(tk2));if(fv&&tmOn(tv)&&tv.d==null){tv.d=tmEl(tv);tv.s=0;sv(tk2,tv)}else if(!fv&&tv.d!=null){tv.a=tv.d;tv.s=0;delete tv.d;sv(tk2,tv)}render(true)}
 else if(a=="ss"){var sk=key(cur,"tm");if(!tmOn(ld(sk))){sv(sk,{s:Date.now()});render(true)}}
 else if(a=="sr"){sv(key(cur,"tm"),{});render(true)}
 else if(a=="tn"){var nx=nextUp(cur);
