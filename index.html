@@ -98,8 +98,8 @@ h3{font-size:19px;line-height:1.15}
 .sh .w span{font-size:14px;font-weight:600;margin-left:6px}
 .sh .tt{display:flex;align-items:center;gap:6px;font:600 20px var(--fd)}
 .sh .tt svg{width:18px;height:18px}
-.sh .sb{min-height:36px;padding:0 12px;border-radius:8px;background:var(--on);color:var(--ac);font-weight:600;font-size:14px}
-.sh .rb{width:36px;height:36px;border-radius:8px;border:2px solid rgba(0,0,0,.25);font-weight:600}
+.sh .sb{min-height:44px;padding:0 12px;border-radius:8px;background:var(--on);color:var(--ac);font-weight:600;font-size:14px}
+.sh .rb{width:44px;height:44px;border-radius:8px;border:2px solid rgba(0,0,0,.25);font-weight:600}
 .sh .pb{height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden}.sh .pb i{display:block;height:100%;background:var(--on)}
 .stg{display:flex;gap:6px}
 .stg button{flex:1;min-width:0;min-height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--card);color:var(--mu);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;padding:0 4px}
@@ -289,6 +289,17 @@ textarea[data-n]{field-sizing:content;resize:vertical}textarea,#bw{font-size:cal
 body.kb .cta,body.kb #tb,body.kb #bn,body.kb #ts,body.kb #upd{display:none}body.kb .sh,body.kb .stg{position:static}body.sess .wi input{scroll-margin:calc(var(--shh,0px) + 70px) 0 110px}
 .pre{white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--tx);margin-top:10px}
 .cpb{margin-top:12px}.cpb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ex>.ef+.ep{margin-top:10px}
+.tq{margin-top:10px;border-top:1px solid var(--ln)}
+.tq summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer;list-style:none;color:var(--tx)}
+.tq summary::-webkit-details-marker{display:none}
+.tq summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 auto}
+.tq[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.tq .ep p:first-child{margin-top:0}
+@media(max-width:999.98px){body.sess .ex.cur img.ph{max-height:30vh}}
+body.nstg .stg button{gap:3px;padding:0 2px}body.nstg .stg button:not(.dn) b{display:none}body.nstg .stg b{width:16px;height:16px;font-size:11px}
+#tpz,#tb button[data-a=tx]{flex:0 0 auto}#tb button[data-a=tx]{min-width:44px}@media(max-width:999.98px){#tb button[data-a=tx]{margin-left:10px}#ts{bottom:max(calc(96px + env(safe-area-inset-bottom,0px)),calc(var(--tbh,0px) + 12px))}}
+#ts.un{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;left:16px;right:16px;transform:none;width:fit-content;margin:0 auto}#ts .tu{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:8px;background:var(--ac);color:var(--on);font-weight:600;font-size:14px}
 [hidden]{display:none!important}
 .top2,.top2c{display:flex;flex-direction:column;gap:14px}.cols{display:flex;flex-direction:column;gap:14px}.cols>aside{display:flex;flex-direction:column;gap:14px}
 .desk{display:none}
@@ -355,7 +366,7 @@ body.nosb .pg{padding-left:72px}
 <button id="so" data-a="sb" aria-label="Показать меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <main><div id="v"></div></main>
 <nav id="bn" aria-label="Разделы"></nav>
-<div id="tb" hidden><div class="c"><b id="tm">0:00</b><span id="tc">отдых</span></div><button class="p" id="tpz" data-a="tp" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="tnb" data-a="tn" hidden>След. подход</button><button data-a="tx" aria-label="Закрыть">✕</button></div>
+<div id="tb" hidden><div class="c"><b id="tm">0:00</b><span id="tc">отдых</span></div><button class="p" id="tpz" data-a="tp" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="tnb" data-a="tn" hidden>След. подход</button><button data-a="tx" aria-label="Скрыть таймер">✕</button></div>
 <div id="ts" role="status" hidden></div>
 <div id="upd" hidden>Доступна новая версия <button id="ur">Обновить</button></div>
 </div>
@@ -491,7 +502,7 @@ function wkKind(w){return wkDone(w)==3?"done":locked(w)?"locked":"open"}
 function openWeek(){return Math.floor(firstOpen()/3)+1}
 function firstOpen(){for(var i=0;i<NS;i++)if(!fin(i))return i;return NS-1}
 function lockMsg(w){return "Неделя "+w+" откроется, когда будет завершена неделя "+(w-1)}
-function toast(m){var e=$("#ts");e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3000)}
+function toast(m,lab,fn){var e=$("#ts");e.textContent=m;e.classList.toggle("un",!!lab);if(lab){var b=document.createElement("button");b.className="tu";b.textContent=lab;b.onclick=function(ev){ev.stopPropagation();clearTimeout(toast.t);e.hidden=true;fn()};e.appendChild(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},lab?5000:3000)}
 function phName(w){return w==1?"Тест":w<8?"Линейная прогрессия":w==8?"Разгрузка":"Тяжёлый блок"}
 function tmDur(t){return t.d!=null?t.d:tmOn(t)?tmEl(t):0}
 function totals(){var c=0,n=0,tt=0;for(var i=0;i<NS;i++){n+=nD(i);tt+=tmDur(ld(key(i,"tm")));if(fin(i))c++}return{c:c,n:n,t:tt}}
@@ -535,10 +546,12 @@ var lab=!cs?"Тренировка завершена ✓":cs.k=="wu"?"Начат
 var KD=f&&!lk?kcDay(cur):null;
 h+='<div class="pg'+(w2?' wide xw':'')+'">'+wsH(w,kd)+(w2?'<header><h1>Тренировка '+t+'</h1></header>':'');
 h+='<div class="days">';for(var k=0;k<3;k++){var i=(w-1)*3+k,x=dt(i),tg=fin(i)?"готово":nD(i)>0?"идёт":"";h+='<button class="day'+(k==cur%3?' on':fin(i)?' dn':'')+'" data-i="'+i+'"><span>'+wd(x)+'</span><small>'+dm(x)+'</small><em>'+(i%2?"B":"A")+(tg?" · "+tg:"")+'</em></button>'}h+='</div>';
-h+='<div class="'+(w2?'top2':'top2c')+'"><section class="card rc">'+ring(T.c,NS)+'<div class="sts"><div><b>'+wkDone(w)+' из 3</b><span>в неделе '+w+'</span></div><div><b>'+T.n+'</b><span>подходов всего</span></div><div><b>'+(T.t?fHM(T.t):"0 ч 0 мин")+'</b><span>время в зале</span></div></div></section>';
+var RC='<section class="card rc">'+ring(T.c,NS)+'<div class="sts"><div><b>'+wkDone(w)+' из 3</b><span>в неделе '+w+'</span></div><div><b>'+T.n+'</b><span>подходов всего</span></div><div><b>'+(T.t?fHM(T.t):"0 ч 0 мин")+'</b><span>время в зале</span></div></div></section>';
+h+='<div class="'+(w2?'top2':'top2c')+'">'+(w2?RC:'');
 if(lk){var od=wkDone(ow);h+='<section class="hero"><div class="top" style="justify-content:flex-start;gap:12px"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"/></svg></span><div><div class="t">'+wd(dd)+', '+dm(dd)+' · день '+t+'</div><h2>Неделя '+w+' пока закрыта</h2></div></div><div class="ht">Начать её можно после завершения недели '+(w-1)+'. Сейчас в неделе '+ow+' готово '+od+' из 3 тренировок.</div><div class="strip"><div><i><b style="width:'+100*od/3+'%"></b></i></div></div><button class="btn lg off" disabled>'+ic("M5 11h14v9H5zM8 11V8a4 4 0 018 0v3").replace("<svg","<svg style=\"fill:none;stroke:currentColor;stroke-width:2.4\"")+'Начать нельзя</button><button class="btn s2" data-a="gow">Перейти к неделе '+ow+'</button></section></div>'}
 else{h+='<section class="hero"><div class="top"><div><div class="t">'+wd(dd)+', '+dm(dd)+' · день '+t+(f?" · готово":d>0?" · идёт":"")+'</div><h2>'+phName(w)+'</h2></div><div class="big">'+d+'<i>/'+n+'</i></div></div>'+stripH()+tmNote(cur)+'<button class="btn lg" data-a="open">'+(!cs?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>')+lab+'</button></section></div>'}
 if(KD)h+=kcalCard(cur);
+if(!w2)h+=RC;
 if(w2){h+='<div class="cols"><div class="main"><div class="hd"><h2>'+(kd=="open"?"План на сегодня":"План недели "+w)+'</h2></div>'+(lk?'<div style="opacity:.75;display:flex;flex-direction:column;gap:12px">'+secMain(1)+'</div>':secWarm(1)+secMain()+secStretch(1))+'</div></div>'}
 else{h+='<div class="hd"><h2>Тренировка '+t+'</h2>'+(lk?'<span class="mu sm">Только просмотр</span>':'<button class="mu sm" data-a="open" data-s="0" style="font-weight:600;color:var(--tx)">Разминка</button>')+'</div><div class="rows">';
 var wu=cnt(key(cur,"wu")),R=function(cls,dat,cu,inner,eid){return lk?'<div class="row lk0">'+inner+'</div>':'<button class="row'+cls+'" data-a="open" data-s="'+dat+'"'+(eid?' data-e="'+eid+'"':'')+(cu?' data-cur="1"':'')+'>'+inner+'</button>'};
@@ -564,13 +577,16 @@ h+=noteH(2);
 h+='<section class="card"><h3>Итоги этой тренировки</h3><p>Текст только по этому дню: упражнения, веса, заметки, время и калории</p><div class="pre" id="dp">'+esc(dayText(cur)||"Пока нет записей.")+'</div><button class="btn cpb" data-a="cs">'+CPI+'Копировать тренировку</button></section>';
 if(all)h+='<button class="btn lg" data-a="fn">'+(fd(cur)?"Тренировка завершена ✓":"Завершить тренировку")+'</button>';
 return h}
+var TQ={};document.addEventListener("toggle",function(e){var d=e.target;if(d.classList&&d.classList.contains("tq"))TQ[d.dataset.x]=d.open},true);
 function secMain(ro){var w=Math.floor(cur/3)+1,t=cur%2?"B":"A",p=ph(w),nx=nextUp(cur),h="",kdd=!ro&&fin(cur)?kcDay(cur):null;
 S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,k=key(cur,r[0]),s=ld(k),pv=prevW(r[0]),q=encodeURIComponent(e[2]),cu=!fin(cur)&&nx&&nx.id==r[0],rc=(REC["d"+cur]&&REC["d"+cur][r[0]])||(REC[w]&&REC[w][r[0]]);
-h+='<section class="card ex'+(cu&&!ro?' cur':'')+'" id="ex-'+r[0]+'"><div class="eh"><h3>'+e[0]+'</h3><span class="sc">'+sc+(kdd?' <span class="kc">· ≈ '+k5(kdd.ex[r[0]])+' ккал</span>':'')+'</span></div>'+fig(r[0])+'<div class="ep"><p title="'+esc(e[1])+'">'+e[1]+'</p>'+(rc?'<p><b>Рекомендация:</b> '+rc+'</p>':'')+(r[1]?'<p><b>Набор веса:</b> '+(ix==0?'пустой гриф x 10, 50% рабочего веса x 5, 70% рабочего веса x 3, 85% рабочего веса x 1.':'50% рабочего веса x 5, 75% рабочего веса x 3.')+'</p>':'')+(['sq','bn','rd'].indexOf(r[0])>=0?'<p><b>Вес записывайте вместе с грифом (20 кг).</b></p>':'')+'</div><div class="ef"><div class="sc2"><div class="sets">';
+var mob=!wide.matches,P1='<p title="'+esc(e[1])+'">'+e[1]+'</p>',P2=rc?'<p><b>Рекомендация:</b> '+rc+'</p>':'',P3=r[1]?'<p><b>Набор веса:</b> '+(ix==0?'пустой гриф x 10, 50% рабочего веса x 5, 70% рабочего веса x 3, 85% рабочего веса x 1.':'50% рабочего веса x 5, 75% рабочего веса x 3.')+'</p>':'',P4=['sq','bn','rd'].indexOf(r[0])>=0?'<p><b>Вес записывайте вместе с грифом (20 кг).</b></p>':'';
+h+='<section class="card ex'+(cu&&!ro?' cur':'')+'" id="ex-'+r[0]+'"><div class="eh"><h3>'+e[0]+'</h3><span class="sc">'+sc+(kdd?' <span class="kc">· ≈ '+k5(kdd.ex[r[0]])+' ккал</span>':'')+'</span></div>'+fig(r[0])+(mob?'':'<div class="ep">'+P1+P2+P3+P4+'</div>');var hf=h;h='<div class="ef"><div class="sc2"><div class="sets">';
 var lastd=-1,dc=0;for(var m=0;m<n;m++){var on=s.d&&s.d[m];if(on){lastd=m;dc++}h+='<span class="b'+(on?' d':'')+(!ro&&!fin(cur)&&nx&&nx.id==r[0]&&nx.m==m?' nx':'')+'" role="img" aria-label="Подход '+(m+1)+(on?', выполнен':'')+'">'+(m+1)+'</span>'}
 h+='</div>'+(!ro&&!cu&&dc<n&&!fin(cur)&&barCtx()&&!locked(w)?'<button class="ud sw" data-a="pk" data-e="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 4v14M7 4L3 8M7 4l4 4M17 20V6M17 20l-4-4M17 20l4-4"/></svg>Делать это упражнение сейчас</button>':'')+(!ro&&lastd>=0?'<button class="ud" data-a="us" data-k="'+k+'" data-e="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>Отменить подход '+(lastd+1)+'</button>':'')+'</div>';
 if(NW.indexOf(r[0])<0)h+='<div class="wi"><label for="wi-'+r[0]+'">Вес,<br>кг</label><input id="wi-'+r[0]+'" inputmode="decimal" placeholder="'+esc(pv||"кг")+'" value="'+esc(s.w)+'" data-k="'+k+'"'+(ro?' disabled':'')+'>'+(pv?'<span>прошлый раз<br>'+esc(pv)+' кг</span>':'')+'</div>';
-h+='</div><div class="lks"><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+q+'%20gif">'+ISEARCH+'Фото</a><a class="lk" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">'+IVIDEO+'Видео</a></div></section>'});
+h+='</div>';h=hf+h+(mob?(P2||P4?'<div class="ep">'+P2+P4+'</div>':'')+'<details class="tq" data-x="'+r[0]+'"'+(TQ[r[0]]?' open':'')+'><summary>Техника'+(P3?' и набор веса':'')+'</summary><div class="ep">'+P1+P3+'</div></details>':'');
+h+='<div class="lks"><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+q+'%20gif">'+ISEARCH+'Фото</a><a class="lk" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">'+IVIDEO+'Видео</a></div></section>'});
 return '<div class="exg">'+h+'</div>'+(ro?'':noteH(1))}
 /* ---------- session (mobile) ---------- */
 function rSess(){var w=Math.floor(cur/3)+1,t=cur%2?"B":"A",d=nD(cur),n=nT(cur),tt=ld(key(cur,"tm")),f=fin(cur),h="";
@@ -630,14 +646,14 @@ if(nw){if(lastK){SCR[lastK]=y;try{sessionStorage.setItem("gp-scr",JSON.stringify
 lastK=k;document.body.classList.toggle("sess",m);nav();
 h=m?rSess():tab=="today"?rToday():tab=="plan"?rPlan():tab=="prog"?rProg():rProf();
 $("#v").innerHTML=h;var shb=$(".sh");document.documentElement.style.setProperty("--shh",(shb?shb.offsetHeight:0)+"px");barUpd();anim();window.scrollTo(0,y);if(focusEx){var fx=document.getElementById("ex-"+focusEx);focusEx=null;if(fx)fx.scrollIntoView({block:"start"})}var v=$("#vn2");if(v)v.textContent=VER;taAll();if(fid&&!nw){var fe=document.getElementById(fid);if(fe){try{fe.focus({preventScroll:true});if(fs&&fe.setSelectionRange)fe.setSelectionRange(fs[0],fs[1])}catch(x){}}}kbSet();
-if(k=="today"){var cr=$("#v [data-cur]"),sig=cur+":"+(cr?cr.textContent:"");if(cr&&sig!=lastSig){var rc=cr.getBoundingClientRect();if(rc.top<60||rc.bottom>innerHeight-100)cr.scrollIntoView({block:"center"})}lastSig=sig}}
+if(k=="today"){var cr=$("#v [data-cur]"),sig=cur+":"+(cr?cr.textContent:"");if(cr&&sig!=lastSig){var tg=wide.matches?cr:$(".hero .btn.lg")||cr,rc=tg.getBoundingClientRect();if(rc.top<60||rc.bottom>innerHeight-100)tg.scrollIntoView({block:"center"})}lastSig=sig}}
 function go(t){tab=t;sess=false;render()}
 /* ---------- timers ---------- */
 var bst="ready",boff=0,BX="",BN=0,BD=-1;
 function barCtx(){return wide.matches?tab=="today":sess}
 function barOn(){var w=Math.floor(cur/3)+1;if(locked(w)||!barCtx())return false;if(!wide.matches&&stg!=1)return false;if(fd(cur))return false;if(bst!="ready")return true;if(boff||fin(cur)||!nextUp(cur))return false;return wide.matches?autoStage(cur)==1:stg==1}
 function navSave(){sp("gp-nav",{t:Date.now(),tab:tab,sess:sess,stg:stg,cur:cur,lift:lift,b:{st:bst,x:BX,n:BN,d:BD,tm:tm,ps:ps}})}
-function barUpd(){var on=barOn();$("#tb").hidden=!on;document.body.classList.toggle("bset",on&&bst=="set");if(on)clock();navSave()}
+function barUpd(){var on=barOn();$("#tb").hidden=!on;document.body.classList.toggle("bset",on&&bst=="set");if(on)clock();document.documentElement.style.setProperty("--tbh",$("#tb").offsetHeight+"px");navSave()}
 function clock(){var m=Math.floor(tm/60),s=tm%60,nx=nextUp(cur),cp,nb=$("#tnb"),sn=nx&&nx.id==BX;
 $("#tm").textContent=m+":"+(s<10?"0":"")+s;
 cp=ps?"пауза":bst=="set"?"подход "+(nx?nx.m+1:BN)+(nx?" · "+nx.name:""):bst=="rest"?"отдых после подхода "+BN+(nx&&!sn?" · далее "+nx.name:""):bst=="over"?"отдых закончен"+(sn?" · подход "+(nx.m+1):nx?" · далее "+nx.name:""):"готовы к подходу "+(nx?nx.m+1:1)+(nx?" · "+nx.name:"");
@@ -647,7 +663,8 @@ $("#tpz").innerHTML=ps?'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></
 nb.hidden=false;nb.textContent=bst=="ready"?"Начать подход":bst=="set"?"Подход выполнен":sn?"След. подход":nx?"След. упражнение":"Готово"}
 function barRst(){tm=0;ps=0;bst="ready";clearInterval(iv);iv=0}
 var B0=0,T0=0;function anc(){B0=Date.now();T0=tm}function tick(){if(ps)return;var nw=Date.now();if(nw<B0){B0=nw;T0=tm}var e=Math.max(0,Math.floor((Date.now()-B0)/1000));if(bst=="set"){tm=T0+e;clock();return}if(bst=="rest"){tm=T0-e;if(tm<=0){tm=0;bst="over";clearInterval(iv);iv=0;try{navigator.vibrate&&navigator.vibrate(300)}catch(x){}}clock()}}
-function work(){bst="set";tm=0;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd();var nb=document.querySelector(".b.nx");if(nb)nb.scrollIntoView({block:"center",behavior:"smooth"})}
+function tmAuto(){if(wide.matches||!sess||locked(Math.floor(cur/3)+1))return false;var k=key(cur,"tm"),t=ld(k);if(tmOn(t)||t.d!=null||fd(cur))return false;sv(k,{s:Date.now()});return true}
+function work(){var ta=tmAuto();bst="set";tm=0;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd();if(ta)render(true);var nb=document.querySelector(".b.nx");if(nb)nb.scrollIntoView({block:"center",behavior:"smooth"})}
 function rest(s,id,n){bst="rest";BX=id;BN=n;tm=s;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd()}
 function tmOn(t){return !!t.s||t.a!=null}
 function tmEl(t){return(t.a||0)+(t.s?Math.max(0,Math.floor((Date.now()-t.s)/1000)):0)}
@@ -692,10 +709,10 @@ else if(t.dataset.i&&a=="cell"){cur=+t.dataset.i;tab="today";sess=false;render()
 else if(t.dataset.i){cur=+t.dataset.i;render(true)}
 else if(a=="tab")go(t.dataset.t);
 else if(a=="sb"){var hid=!document.body.classList.contains("nosb");document.body.classList.toggle("nosb",hid);sp("gp-sb",{v:hid?1:0})}
-else if(a=="open"){boff=0;var ow2=Math.floor(cur/3)+1;if(locked(ow2)){toast(lockMsg(ow2));return}sess=true;stg=t.dataset.s!=null?+t.dataset.s:autoStage(cur);focusEx=t.dataset.e||null;if(!focusEx&&stg==1){var cs2=curStep(cur);if(cs2&&cs2.k=="ex")focusEx=cs2.id}render()}
+else if(a=="open"){boff=0;var ow2=Math.floor(cur/3)+1;if(locked(ow2)){toast(lockMsg(ow2));return}sess=true;stg=t.dataset.s!=null?+t.dataset.s:autoStage(cur);if(t.dataset.s==null){var cs3=curStep(cur);if(cs3&&cs3.k=="wu")tmAuto()}focusEx=t.dataset.e||null;if(!focusEx&&stg==1){var cs2=curStep(cur);if(cs2&&cs2.k=="ex")focusEx=cs2.id}render()}
 else if(a=="back"){sess=false;render()}
 else if(a=="stg"){stg=+t.dataset.s;render()}
-else if(a=="tk"){var g=t.dataset.g,kk=key(cur,g),o=ld(kk);o.d=o.d||{};o.d[t.dataset.x]=!o.d[t.dataset.x];sv(kk,o);render(true)}
+else if(a=="tk"){var g=t.dataset.g,kk=key(cur,g),o=ld(kk);o.d=o.d||{};o.d[t.dataset.x]=!o.d[t.dataset.x];sv(kk,o);if(g=="wu"&&o.d[t.dataset.x])tmAuto();render(true)}
 else if(a=="th"){ti=+t.dataset.v;sth();render(true)}
 else if(a=="ui"){ui=+t.dataset.v;sui();render(true)}
 else if(a=="rt"){RS[t.dataset.g]=+t.dataset.v;sp("gp-rest",RS);render(true)}
@@ -703,7 +720,7 @@ else if(a=="lift"){lift=t.dataset.e;render()}
 else if(a=="tp"){ps=ps?0:1;if(!ps)anc();clock();navSave()}
 else if(a=="fn"){var fk=key(cur,"fin"),fv=ld(fk).v?0:1;sv(fk,{v:fv});if(fv)barRst();var tk2=key(cur,"tm"),tv=tmFix(tk2,ld(tk2));if(fv&&tmOn(tv)&&tv.d==null){tv.d=tmEl(tv);tv.s=0;sv(tk2,tv)}else if(!fv&&tv.d!=null){tv.a=tv.d;tv.s=0;delete tv.d;sv(tk2,tv)}render(true)}
 else if(a=="ss"){var sk=key(cur,"tm");if(!tmOn(ld(sk))){sv(sk,{s:Date.now()});render(true)}}
-else if(a=="sr"){sv(key(cur,"tm"),{});render(true)}
+else if(a=="sr"){var rk=key(cur,"tm"),r0=ld(rk);sv(rk,{});render(true);toast("Секундомер сброшен","Вернуть",function(){sv(rk,r0);render(true)})}
 else if(a=="tn"){var nx=nextUp(cur);
 if(bst=="ready"){if(nx)work()}
 else if(bst=="set"){if(nx){var kk=key(cur,nx.id),o=ld(kk),mn=false;o.d=o.d||{};o.d[nx.m]=true;sv(kk,o);S(cur%2?"B":"A",cur).forEach(function(r){if(r[0]==nx.id)mn=!!r[1]});if(nextUp(cur)){render(true);rest(mn?RS.m:RS.a,nx.id,nx.m+1)}else{barRst();render(true)}}}
@@ -713,7 +730,7 @@ else if(a=="us"){var uk=t.dataset.k,uo=ld(uk),ul=-1,um;for(um in uo.d||{})if(uo.
 else if(a=="pk"){var pe=t.dataset.e,pi=exInfo(cur).filter(function(z){return z.id==pe})[0],pn=nextUp(cur);
 if(!pi||pi.d>=pi.n||bst=="set"||(pn&&pn.id==pe))return;
 pk=pe;pkd=cur;boff=0;render(true);var pf=document.getElementById("ex-"+pe);if(pf)pf.scrollIntoView({block:"start",behavior:"smooth"})}
-else if(a=="tx"){boff=1;barRst();barUpd()}
+else if(a=="tx"){var b0={st:bst,tm:tm,ps:ps,x:BX,n:BN,d:BD,a:B0,t:T0},c0=cur,n0=nD(cur);boff=1;barRst();barUpd();toast("Таймер скрыт","Вернуть",function(){if(cur!=c0||bst!="ready"||fd(cur)||nD(cur)!=n0){toast("Таймер уже не вернуть");return}bst=b0.st;tm=b0.tm;ps=b0.ps;BX=b0.x;BN=b0.n;BD=b0.d;B0=b0.a;T0=b0.t;boff=0;clearInterval(iv);iv=0;if(bst=="set"||bst=="rest"){iv=setInterval(tick,1000);tick()}barUpd()})}
 else if(a=="xf"){dl();io("Файл сохранён (обычно в папку загрузок).")}
 else if(a=="xc"){var xs=pack(),xd=function(){io("Данные скопированы. На другом устройстве вставьте их через «Импорт из текста».")},xe=function(){io("Копирование не удалось. Используйте «Скачать файл».")};try{navigator.clipboard.writeText(xs).then(xd,xe)}catch(z){xe()}}
 else if(a=="if"){$("#fi").click()}
@@ -736,7 +753,7 @@ if(t.id=="fi"){var f=t.files&&t.files[0];if(!f)return;if(f.size>5e6){$("#io").te
 if(t.id=="bw"){var b=gv(t.value);if(b>20&&b<300){BW=b;sp("gp-bw",{v:b})}t.value=fm(BW);return}
 if(t.dataset.n){sv(t.dataset.n,{t:t.value});var dp=$("#dp");if(dp)dp.textContent=dayText(cur)||"Пока нет записей."}else if(t.tagName=="INPUT"&&t.dataset.k){var s=ld(t.dataset.k);s.w=t.value;sv(t.dataset.k,s)}});
 function sth(){var m=TH[ti],h=document.documentElement;if(m=="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",m);sp("gp-th",{v:ti});var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=getComputedStyle(h).getPropertyValue("--bg").trim()||"#e9ebee"}
-function tight(){document.body.classList.toggle("tight",!wide.matches&&innerWidth/ui<310)}function sui(){document.documentElement.style.setProperty("--ui",ui);sp("gp-ui",{v:ui});tight()}addEventListener("resize",tight);
+function tight(){var ew=innerWidth/ui;document.body.classList.toggle("tight",!wide.matches&&ew<340);document.body.classList.toggle("nstg",!wide.matches&&ew<340)}function sui(){document.documentElement.style.setProperty("--ui",ui);sp("gp-ui",{v:ui});tight()}addEventListener("resize",tight);
 document.addEventListener("visibilitychange",function(){if(document.hidden){if(isTxt(document.activeElement))fsave(document.activeElement);navSave()}else if(iv)tick()});addEventListener("pagehide",function(){if(isTxt(document.activeElement))fsave(document.activeElement);navSave()});
 try{wide.addEventListener("change",function(){render()})}catch(x){try{wide.addListener(function(){render()})}catch(y){}}
 (function(){cur=todayIdx();
