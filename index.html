@@ -368,6 +368,10 @@ body.nosb #so svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 body.nosb .pg{padding-left:72px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.nstg .ex .eh{flex-wrap:wrap;gap:0 8px}body.nstg .ex .eh h3{flex:1 1 0;min-width:min-content}
+body.nstg .stg button{position:relative}body.nstg .stg .dn b{position:absolute;top:-7px;right:-5px}
+body.tight .kparts{gap:6px}body.tight .kparts div{padding:8px 6px}body.nstg .kparts span{font-size:11px}
+.btn svg{flex:0 0 auto}
 </style></head><body>
 <div id="app">
 <aside id="side"><div class="br"><span>Силовой план</span><button data-a="sb" aria-label="Скрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div id="sn"></div><div class="vr">Версия <span id="vn2">-</span></div></aside>
@@ -561,16 +565,16 @@ function prevW(id){for(var q=cur-1;q>=0;q--){var z=ld(key(q,id)).w;if(z)return z
 var plc=0; /* cycle shown in Plan, 0: by date */
 function cySeg(c){return '<div class="cys">'+segH([["Цикл 1",1],["Цикл 2",2]],c||cyc(cur),"cy")+'</div>'}
 var SUM=[["sq","Приседания"],["bn","Жим лёжа"],["rw","Тяга гантели"],["op","Жим гантелей стоя"],["rd","Румынская тяга"],["pd","Тяга верхнего блока"]];
-function sumCard(fold){var c=0,n=0,t=0,tn=0,i,d,rows="",e=era();for(i=0;i<NC;i++){if(fd(i))c++;n+=nD(i);d=+ld(key(i,"tm")).d||0;if(d>0){t+=d;tn++}}
+function sumCard(fold){var c=0,n=0,t=0,tn=0,i,d,rows="",e=era();for(i=0;i<NC;i++){if(fin(i))c++;n+=nD(i);d=+ld(key(i,"tm")).d||0;if(d>0){t+=d;tn++}}
 SUM.forEach(function(x){var a=liftData(x[0]).filter(function(y){return y[0]<NC}),f,l;if(!a.length)return;f=a[0][1];l=a[a.length-1][1];d=Math.round((l-f)*10)/10;rows+='<div><span>'+x[1]+'</span><b>'+fm(f)+' → '+fm(l)+' кг <i>('+(d<0?"−":"+")+fm(Math.abs(d))+' кг)</i></b></div>'});
 d='<div class="two"><div class="cell"><small>Тренировок</small><b>'+c+' из '+NC+'</b></div><div class="cell"><small>Подходов</small><b>'+fk(n)+'</b></div></div><div class="two"><div class="cell"><small>Время в зале</small><b>'+fHM(t)+'</b></div><div class="cell"><small>В среднем</small><b>'+(tn?Math.round(t/tn/60):0)+' мин</b></div></div>'+(rows?'<h3>Рабочие веса</h3><div class="sw6">'+rows+'</div>':'')+
 (e<2?'<p>Перерыв с 18 декабря по 11 января. Цикл 2 стартует во вторник 12 января: 9 недель, первая неделя на 85-90% весов.</p>':'');
 return fold?'<details class="card sum tq" data-x="sum"'+(TQ.sum?' open':'')+'><summary>Итоги 11 недель · '+c+' из '+NC+'</summary>'+d+'</details>':'<section class="card sum" aria-label="Итоги 11 недель"><h2>Итоги 11 недель</h2>'+d+'</section>'}
-/* weight for weeks 1 and 2 of cycle 2: 85-90% and 92.5-97.5% of the weight of week 11, or of the last one in cycle 1 */
+/* weight for weeks 1 and 2 of cycle 2: 85-90% and 92.5-97.5% of the weight of week 11, or of the last one in cycle 1; week 8 was the light week, so it does not count */
 var DMB=["op","rw","rf"];
 var BRB=["sq","bn","rd"];
 /* the heaviest weight the gym has up to the upper limit; lo: it is below the lower limit, so easier than planned */
-function hint(id,i){var w=Math.floor(i/3)+1,k=w==NW2+1?[.85,.9]:w==NW2+2?[.925,.975]:0,q,x=0,g,r;if(!k||NW.indexOf(id)>=0)return 0;for(q=NC;q>0&&!x;)x=gv(ld(key(--q,id)).w);g=x*k[1]+1e-6;r=id=="pd"?5:DMB.indexOf(id)>=0&&g<10?1:2.5;g=Math.floor(g/r)*r;return g>0&&(g>=20||BRB.indexOf(id)<0)?{g:g,x:x,w:Math.floor(q/3)+1,r:r,lo:g<x*k[0]-1e-6}:0}
+function hint(id,i){var w=Math.floor(i/3)+1,k=w==NW2+1?[.85,.9]:w==NW2+2?[.925,.975]:0,q,x=0,g,r;if(!k||NW.indexOf(id)>=0)return 0;for(q=NC;q>0&&!x;)if(--q<21||q>23)x=gv(ld(key(q,id)).w);g=x*k[1]+1e-6;r=id=="pd"?5:DMB.indexOf(id)>=0&&g<10?1:2.5;g=Math.floor(g/r)*r;return g>0&&(g>=20||BRB.indexOf(id)<0)?{g:g,x:x,w:Math.floor(q/3)+1,r:r,lo:g<x*k[0]-1e-6}:0}
 var pk="",pkd=-1;
 function nextUp(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),L=S(t,i),x,r,e,n,s,m,o,q=null;for(x=0;x<L.length;x++){r=L[x];e=EX[r[0]];n=parseInt(r[2]||e[3]||(r[1]?p.m:p.a))||3;s=ld(key(i,r[0])).d||{};for(m=0;m<n;m++)if(!s[m]){o={id:r[0],m:m,name:e[0]};if(pkd==i&&pk==r[0])return o;if(!q)q=o;break}}return q}
 function exInfo(i){var t=i%2?"B":"A",p=ph(Math.floor(i/3)+1),a=[];S(t,i).forEach(function(r){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,s=ld(key(i,r[0])).d||{},d=0,m;for(m=0;m<n;m++)if(s[m])d++;a.push({id:r[0],name:e[0],sc:sc,n:n,d:d})});return a}
@@ -593,7 +597,7 @@ function stepWeek(d){var w=Math.floor(cur/3)+1,n=w+d;if(n<1||n>NW2+9||cw(n)!=cw(
 /* the break: nothing of this workout done yet */
 function brk(i){var w=Math.floor(i/3)+1;return era()==1&&w==NW2+1&&!wkStarted(w)&&!cnt(key(i,"wu"))}
 function dnw(n){var a=n%10,b=n%100;return a==1&&b!=11?"день":a>1&&a<5&&(b<10||b>20)?"дня":"дней"}
-function brkH(){var n=Math.round((dt(NC)-day0())/864e5),x=dt(cur);return '<section class="hero"><div class="top"><div><div class="t">Перерыв · 18 дек – 11 янв</div><h2>Отдых до 12 января</h2></div><div class="big">'+n+'<i style="display:block;margin-top:6px">'+dnw(n)+'</i></div></div><div class="ht">'+(cur==NC?'Следующая: ':'Выбрана: ')+wd(x)+', '+dm(x)+' · день '+(cur%2?"B":"A")+', <span style="white-space:nowrap">85-90% весов.</span></div>'+tmNote(cur)+'<button class="btn s2" data-a="open">Начать раньше</button></section></div>'}
+function brkH(){var tn=tmNote(cur,1),n=Math.round((dt(NC)-day0())/864e5),x=dt(cur);return '<section class="hero"><div class="top"><div><div class="t">Перерыв · 18 дек – 11 янв</div><h2>Отдых до 12 января</h2></div><div class="big">'+n+'<i style="display:block;margin-top:6px">'+dnw(n)+'</i></div></div><div class="ht">'+(cur==NC?'Следующая: ':'Выбрана: ')+wd(x)+', '+dm(x)+' · день '+(cur%2?"B":"A")+', <span style="white-space:nowrap">85-90% весов.</span></div>'+tn+'<button class="btn s2" data-a="open">'+(tn?'Вернуться к тренировке':'Начать раньше')+'</button></section></div>'}
 function rToday(){var w=Math.floor(cur/3)+1,t=cur%2?"B":"A",p=ph(w),d=nD(cur),n=nT(cur),dd=dt(cur),T=totals(),cs=curStep(cur),f=fin(cur),w2=wide.matches,kd=wkKind(w),lk=kd=="locked",ow=Math.floor(lockGo(w)/3)+1,c=cyc(cur),e0=era(),br=brk(cur),h="";
 var lab=!cs?"Тренировка завершена ✓":cs.k=="wu"?"Начать с разминки":cs.k=="ex"?(d==0?"Начать основную часть":"Продолжить: "+cs.name.toLowerCase()+", подход "+(cs.m+1)):"Перейти к растяжке";
 var KD=f&&!lk?kcDay(cur):null;
@@ -636,12 +640,12 @@ if(all)h+='<button class="btn lg" data-a="fn">'+(fd(cur)?"Тренировка �
 return h}
 var TQ={};document.addEventListener("toggle",function(e){var d=e.target;if(d.classList&&d.classList.contains("tq"))TQ[d.dataset.x]=d.open},true);
 function secMain(ro){var w=Math.floor(cur/3)+1,t=cur%2?"B":"A",p=ph(w),nx=nextUp(cur),h="",kdd=!ro&&fin(cur)?kcDay(cur):null;
-S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,k=key(cur,r[0]),s=ld(k),pv=String(prevW(r[0])).replace(".",","),q=encodeURIComponent(e[2]),cu=!fin(cur)&&nx&&nx.id==r[0],ht=hint(r[0],cur),rc=(REC["d"+cur]&&REC["d"+cur][r[0]])||(REC[w]&&REC[w][r[0]]);
+S(t,cur).forEach(function(r,ix){var e=EX[r[0]],sc=r[2]||e[3]||(r[1]?p.m:p.a),n=parseInt(sc)||3,k=key(cur,r[0]),s=ld(k),pv=String(prevW(r[0])).replace(".",","),q=encodeURIComponent(e[2]),cu=!fin(cur)&&nx&&nx.id==r[0],ht=hint(r[0],cur),wv=ht?fm(ht.g):esc(pv),rc=(REC["d"+cur]&&REC["d"+cur][r[0]])||(REC[w]&&REC[w][r[0]]);
 var mob=!wide.matches,P1='<p title="'+esc(e[1])+'">'+e[1]+'</p>',P2=(rc?'<p><b>Рекомендация:</b> '+rc+'</p>':''),P3=r[1]?'<p><b>Набор веса:</b> '+(ix==0?'пустой гриф x 10, 50% рабочего веса x 5, 70% рабочего веса x 3, 85% рабочего веса x 1.':'50% рабочего веса x 5, 75% рабочего веса x 3.')+'</p>':'',P4=['sq','bn','rd'].indexOf(r[0])>=0?'<p><b>Вес записывайте вместе с грифом (20 кг).</b></p>':'';
 h+='<section class="card ex'+(cu&&!ro?' cur':'')+'" id="ex-'+r[0]+'"><div class="eh"><h3>'+e[0]+'</h3><span class="sc">'+sc+(kdd?' <span class="kc">· ≈ '+k5(kdd.ex[r[0]])+' ккал</span>':'')+'</span></div>'+fig(r[0])+(mob?'':'<div class="ep">'+P1+P2+P3+P4+'</div>');var hf=h;h='<div class="ef"><div class="sc2"><div class="sets">';
 var lastd=-1,dc=0;for(var m=0;m<n;m++){var on=s.d&&s.d[m];if(on){lastd=m;dc++}h+='<span class="b'+(on?' d':'')+(!ro&&!fin(cur)&&nx&&nx.id==r[0]&&nx.m==m?' nx':'')+'" role="img" aria-label="Подход '+(m+1)+(on?', выполнен':'')+'">'+(m+1)+'</span>'}
 h+='</div>'+(!ro&&!cu&&dc<n&&!fin(cur)&&barCtx()&&!locked(w)?'<button class="ud sw" data-a="pk" data-e="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 4v14M7 4L3 8M7 4l4 4M17 20V6M17 20l-4-4M17 20l4-4"/></svg>Делать это упражнение сейчас</button>':'')+(!ro&&lastd>=0?'<button class="ud" data-a="us" data-k="'+k+'" data-e="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>Отменить подход '+(lastd+1)+'</button>':'')+'</div>';
-if(NW.indexOf(r[0])<0)h+='<div class="wi"><label for="wi-'+r[0]+'">Вес,<br>кг</label><input id="wi-'+r[0]+'" inputmode="decimal" placeholder="'+(ht?'цель '+fm(ht.g)+'" class="hg" aria-describedby="hn-'+r[0]:esc(pv||"кг"))+'" value="'+esc(s.w)+'" data-k="'+k+'"'+(ro?' disabled':'')+'>'+(ht?'<span class="hn" id="hn-'+r[0]+'"><b>Ориентир: '+fm(ht.g)+' кг</b><br>'+(dc&&!s.w?'<b class="nw">Вес не записан</b>':'неделя '+ht.w+': '+fm(ht.x)+' кг'+(ht.lo?'<br>легче плана: шаг '+fm(ht.r)+' кг':''))+'</span>':pv?'<span>прошлый раз<br>'+esc(pv)+' кг</span>':'')+'</div>'+(ht&&!s.w&&!ro?'<button class="ud pw" data-a="pw" data-k="'+k+'" data-v="'+fm(ht.g)+'">Записать '+fm(ht.g)+' кг</button>':'');
+if(NW.indexOf(r[0])<0)h+='<div class="wi"><label for="wi-'+r[0]+'">Вес,<br>кг</label><input id="wi-'+r[0]+'" inputmode="decimal" placeholder="'+(wv?(ht?'цель ':'было ')+wv+'" class="hg" aria-describedby="hn-'+r[0]:'кг')+'" value="'+esc(s.w)+'" data-k="'+k+'"'+(ro?' disabled':'')+'>'+(ht?'<span class="hn" id="hn-'+r[0]+'"><b>Ориентир: '+fm(ht.g)+' кг</b><br>'+(dc&&!s.w?'<b class="nw">Вес не записан</b>':'неделя '+ht.w+': '+fm(ht.x)+' кг'+(ht.lo?'<br>легче плана: шаг '+fm(ht.r)+' кг':''))+'</span>':pv||dc&&!s.w?'<span class="hn" id="hn-'+r[0]+'">'+(pv?'прошлый раз: '+wv+' кг':'')+(dc&&!s.w?(pv?'<br>':'')+'<b class="nw">Вес не записан</b>':'')+'</span>':'')+'</div>'+(wv&&!s.w&&!ro?'<button class="ud pw" data-a="pw" data-k="'+k+'" data-v="'+wv+'">Записать '+wv+' кг</button>':'');
 h+='</div>';h=hf+h+(mob?(P2||P4?'<div class="ep">'+P2+P4+'</div>':'')+'<details class="tq" data-x="'+r[0]+'"'+(TQ[r[0]]?' open':'')+'><summary>Техника'+(P3?' и набор веса':'')+'</summary><div class="ep">'+P1+P3+'</div></details>':'');
 h+='<div class="lks"><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+q+'%20gif">'+ISEARCH+'Фото</a><a class="lk" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">'+IVIDEO+'Видео</a></div></section>'});
 return '<div class="exg">'+h+'</div>'+(ro?'':noteH(1))}
@@ -702,12 +706,12 @@ var SCR=(function(){try{return JSON.parse(sessionStorage.getItem("gp-scr"))||{}}
 function rkey(){return sess&&!wide.matches?"sess"+stg:tab}
 function render(){var k=rkey(),nw=k!=lastK,y=window.pageYOffset,m=sess&&!wide.matches,h,fa=document.activeElement,fid=isTxt(fa)&&fa.id?fa.id:"",fs=fid?[fa.selectionStart,fa.selectionEnd]:0;if(fid)fsave(fa);
 if(nw)boff=0;if(!rem){tmSync();dr=0}if(bst!="ready"&&BD!=cur)barRst();if((bst=="set"||bst=="rest")&&!barCtx())ps=1;
-if(nw){if(lastK){SCR[lastK]=y;try{sessionStorage.setItem("gp-scr",JSON.stringify(SCR))}catch(x){}}y=SCR[k]||0}
+if(nw){if(lastK){SCR[lastK]=y;try{sessionStorage.setItem("gp-scr",JSON.stringify(SCR))}catch(x){}}if(/^sess/.test(k)&&SCR.d!=cur){SCR.sess0=SCR.sess1=SCR.sess2=0;SCR.d=cur}y=SCR[k]||0}
 lastK=k;document.body.classList.toggle("sess",m);nav();
 h=m?rSess():tab=="today"?rToday():tab=="plan"?rPlan():tab=="prog"?rProg():rProf();
 $("#v").innerHTML=h;var shb=$(".sh");document.documentElement.style.setProperty("--shh",(shb?shb.offsetHeight:0)+"px");barUpd();anim();window.scrollTo(0,y);if(focusEx){var fx=document.getElementById("ex-"+focusEx);focusEx=null;if(fx)fx.scrollIntoView({block:"start"})}var v=$("#vn2");if(v)v.textContent=VER;taAll();if(fid&&!nw){var fe=document.getElementById(fid);if(fe){try{fe.focus({preventScroll:true});if(fs&&fe.setSelectionRange)fe.setSelectionRange(fs[0],fs[1])}catch(x){}}}kbSet();
-if(k=="today"){var cr=$("#v [data-cur]"),sig=cur+":"+(cr?cr.textContent:"");if(!cr&&!wdir&&(cr=$("#v [data-a=gow]")))sig="lk"+Math.floor(cur/3);if(cr&&sig!=lastSig){var tg=wide.matches?cr:$(".hero .btn.lg")||cr,rc=tg.getBoundingClientRect(),lm=innerHeight-100;if(!wide.matches)lm=($("#bn").getBoundingClientRect().top||innerHeight)-16;if(rc.top<60||rc.bottom>lm){if(wide.matches)tg.scrollIntoView({block:"center"});else window.scrollBy(0,rc.bottom-lm)}}lastSig=sig}}
-function go(t){if(t!=tab)plc=0;tab=t;sess=false;render()}
+if(k=="today"){var cr=$("#v [data-cur]"),sig=cur+":"+(cr?cr.textContent:"");if(!cr&&(cr=$("#v [data-a=gow]"))){sig="lk"+Math.floor(cur/3);if(wdir)lastSig=sig}if(cr&&sig!=lastSig){var tg=wide.matches?cr:$(".hero .btn.lg")||cr,rc=tg.getBoundingClientRect(),lm=innerHeight-100;if(!wide.matches)lm=($("#bn").getBoundingClientRect().top||innerHeight)-16;if(rc.top<60||rc.bottom>lm){if(wide.matches)tg.scrollIntoView({block:"center"});else window.scrollBy(0,rc.bottom-lm)}}lastSig=sig}}
+function go(t){if(t!=tab)plc=0;tab=t;sess=false;dayCh();render()}
 /* ---------- timers ---------- */
 var bst="ready",boff=0,BX="",BN=0,BD=-1;
 function barCtx(){return wide.matches?tab=="today":sess}
@@ -725,6 +729,9 @@ function barRst(){tm=0;ps=0;bst="ready";clearInterval(iv);iv=0}
 var B0=0,T0=0;function anc(){B0=Date.now();T0=tm}function tick(){if(ps)return;var nw=Date.now();if(nw<B0){B0=nw;T0=tm}var e=Math.max(0,Math.floor((Date.now()-B0)/1000));if(bst=="set"){tm=T0+e;clock();return}if(bst=="rest"){tm=T0-e;if(tm<=0){tm=0;bst="over";clearInterval(iv);iv=0;try{navigator.vibrate&&navigator.vibrate(300)}catch(x){}}clock()}}
 function tmAuto(q){if(wide.matches||!sess||locked(Math.floor(cur/3)+1))return false;var k=key(cur,"tm"),t=ld(k);if(t.q&&!q){delete t.q;sv(k,t)}if(tmOn(t)||t.d!=null||fd(cur))return false;sv(k,q?{s:Date.now(),q:k in GS&&(GS["m|ts"]||{})[k]||1}:{s:Date.now()});return true}
 function work(){var ta=tmAuto();bst="set";tm=0;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd();if(ta)render(true);var nb=document.querySelector(".b.nx");if(nb)nb.scrollIntoView({block:"center",behavior:"smooth"})}
+/* after a set: scroll just enough to show the weight that is still to be saved above the timer, the set numbers stay in view */
+function seeW(){var e=document.getElementById("ex-"+BX),f=e&&e.querySelector(".wi input"),a=e&&(e.querySelector(".pw")||f),t=$(".stg"),d;if(!f||f.value||wide.matches)return;
+d=Math.min(a.getBoundingClientRect().bottom+10-$("#tb").getBoundingClientRect().top,e.querySelector(".sets").getBoundingClientRect().top-(t?t.getBoundingClientRect().bottom:0)-8);if(d>0)window.scrollBy({top:d,behavior:"smooth"})}
 function rest(s,id,n){bst="rest";BX=id;BN=n;tm=s;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd()}
 function tmOn(t){return !!t.s||t.a!=null}
 function tmEl(t){return(t.a||0)+(t.s?Math.max(0,Math.floor((Date.now()-t.s)/1000)):0)}
@@ -732,7 +739,7 @@ function tmEl(t){return(t.a||0)+(t.s?Math.max(0,Math.floor((Date.now()-t.s)/1000
 function tmDrop(k,t){var T=GS["m|ts"]=GS["m|ts"]||{};if(t.q>1){GS[k]={};T[k]=t.q}else{delete GS[k];delete T[k]}GS["m|t"]=Date.now();pl()}
 function tmSync(){sy();var onS=sess&&!wide.matches,i,k,t;for(i=0;i<NS;i++){k=key(i,"tm");t=tmFix(k,ld(k));if(t.s&&t.d==null&&!(onS&&i==cur)){if(t.q&&!nD(i)&&!cnt(key(i,"wu"))&&!cnt(key(i,"st"))&&tmEl(t)<120)tmDrop(k,t);else{t.a=tmEl(t);t.s=0;delete t.q;sv(k,t)}}}
 if(onS){k=key(cur,"tm");t=ld(k);if(!t.s&&t.a!=null&&t.d==null&&!fd(cur)){t.s=Date.now();sv(k,t)}}}
-function tmNote(i){var t=ld(key(i,"tm"));if(wide.matches||t.s||t.a==null||t.d!=null||fd(i))return"";return '<div class="tpn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><div><b>Таймер тренировки на паузе · '+fT(tmEl(t))+'</b><span>Он снова пойдёт, когда вы вернётесь на экран тренировки.</span></div></div>'}
+function tmNote(i,s){var t=ld(key(i,"tm"));if(wide.matches||t.s||t.a==null||t.d!=null||fd(i))return"";return '<div class="tpn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><div><b>Таймер тренировки на паузе · '+fT(tmEl(t))+'</b>'+(s?'':'<span>Он снова пойдёт, когда вы вернётесь на экран тренировки.</span>')+'</div></div>'}
 /* time not shown on screen: after the app was closed it does not count (5 s for a reload), in the background up to an hour does */
 function tmFix(k,t){if(!t.s||t.d!=null)return t;var nw=Date.now(),L=lp("gp-swv"),m=L.k==k&&L.s==t.s&&L.v>=0;if(nw>=t.s&&(m?tmEl(t)-L.v<=(lastK?3600:5):lastK))return t;t.a=m?L.v:(t.a||0);t.s=nw;sv(k,t);return t}
 function tmv(){var el=$("#sw");if(!el)return;var k=key(cur,"tm"),t=tmFix(k,ld(k));if(t.d!=null)el.textContent="⏱ "+fT(t.d);else if(tmOn(t)){var v=tmEl(t);if(t.s)sp("gp-swv",{k:k,s:t.s,v:v});el.textContent="⏱ "+fT(v)}}
@@ -782,7 +789,7 @@ else if(t.dataset.i){cur=+t.dataset.i;render(true)}
 else if(a=="tab")go(t.dataset.t);
 else if(a=="sb"){var hid=!document.body.classList.contains("nosb");document.body.classList.toggle("nosb",hid);sp("gp-sb",{v:hid?1:0})}
 else if(a=="open"){boff=0;var ow2=Math.floor(cur/3)+1;if(locked(ow2)){toast(lockMsg(ow2));return}sess=true;stg=t.dataset.s!=null?+t.dataset.s:autoStage(cur);if(t.dataset.s==null){var cs3=curStep(cur);if(cs3&&cs3.k=="wu")tmAuto(1)}focusEx=t.dataset.e||null;if(!focusEx&&stg==1){var cs2=curStep(cur);if(cs2&&cs2.k=="ex")focusEx=cs2.id}render()}
-else if(a=="back"){sess=false;render()}
+else if(a=="back"){sess=false;if(fd(cur))dayCh();render()}
 else if(a=="stg"){stg=+t.dataset.s;render()}
 else if(a=="tk"){var g=t.dataset.g,kk=key(cur,g),o=ld(kk);o.d=o.d||{};o.d[t.dataset.x]=!o.d[t.dataset.x];sv(kk,o);if(g=="wu"&&o.d[t.dataset.x])tmAuto();render(true)}
 else if(a=="th"){ti=+t.dataset.v;sth();render(true)}
@@ -795,7 +802,7 @@ else if(a=="ss"){var sk=key(cur,"tm");if(!tmOn(ld(sk))){sv(sk,{s:Date.now()});re
 else if(a=="sr"){var rk=key(cur,"tm"),r0=ld(rk);sv(rk,{});render(true);toast("Секундомер сброшен","Вернуть",function(){sv(rk,r0);render(true)})}
 else if(a=="tn"){var nx=nextUp(cur);
 if(bst=="ready"){if(nx)work()}
-else if(bst=="set"){if(nx){var kk=key(cur,nx.id),o=ld(kk),mn=false;o.d=o.d||{};o.d[nx.m]=true;sv(kk,o);S(cur%2?"B":"A",cur).forEach(function(r){if(r[0]==nx.id)mn=!!r[1]});if(nextUp(cur)){render(true);rest(mn?RS.m:RS.a,nx.id,nx.m+1)}else{barRst();render(true)}}}
+else if(bst=="set"){if(nx){var kk=key(cur,nx.id),o=ld(kk),mn=false;o.d=o.d||{};o.d[nx.m]=true;sv(kk,o);S(cur%2?"B":"A",cur).forEach(function(r){if(r[0]==nx.id)mn=!!r[1]});if(nextUp(cur)){render(true);rest(mn?RS.m:RS.a,nx.id,nx.m+1);seeW()}else{barRst();render(true)}}}
 else if(nx&&nx.id==BX)work();
 else{barRst();if(nx){var fe=document.getElementById("ex-"+nx.id);if(fe)fe.scrollIntoView({block:"start",behavior:"smooth"})}barUpd()}}
 else if(a=="us"){var uk=t.dataset.k,uo=ld(uk),ul=-1,um;for(um in uo.d||{})if(uo.d[um]&&+um>ul)ul=+um;if(ul>=0){delete uo.d[ul];sv(uk,uo);barRst();if(t.dataset.e){pk=t.dataset.e;pkd=cur}render(true)}}
@@ -819,15 +826,16 @@ document.addEventListener("focusin",kbSet);document.addEventListener("focusout",
 var FSZ=typeof CSS!="undefined"&&CSS.supports&&CSS.supports("field-sizing","content");
 function taFit(t){if(FSZ||!t.dataset.n)return;t.style.height="auto";t.style.height=Math.max(80,t.scrollHeight)+"px"}
 function taAll(){[].forEach.call(document.querySelectorAll("textarea[data-n]"),taFit)}
-/* back on a later day: Today and Plan follow the date, an open workout and Profile stay */
+/* on a later day Today and Plan follow the date; an open workout stays until it is left, Profile is not redrawn */
 var DY=+day0();
-function newDay(){if(+day0()==DY)return;DY=+day0();if(sess||tab=="prof")return;plc=0;if(tab=="today")cur=todayIdx();render()}
+function dayCh(){if(+day0()==DY)return 0;DY=+day0();plc=0;cur=todayIdx();return 1}
+function newDay(){if(!sess&&dayCh()&&tab!="prof")render()}
 function fsave(t){if(!t||!t.dataset)return;clearTimeout(t.__s);if(t.dataset.n){if((ld(t.dataset.n).t||"")!=t.value)sv(t.dataset.n,{t:t.value})}else if(t.tagName=="INPUT"&&t.dataset.k){var s=ld(t.dataset.k);if((s.w||"")!=t.value){s.w=t.value;sv(t.dataset.k,s)}}}
 document.addEventListener("input",function(e){var t=e.target;if(t.tagName=="TEXTAREA"&&t.dataset.n){taFit(t);clearTimeout(t.__s);t.__s=setTimeout(function(){fsave(t)},600)}});
 document.addEventListener("change",function(e){var t=e.target;
 if(t.id=="fi"){var f=t.files&&t.files[0];if(!f)return;if(f.size>5e6){ioS("Файл слишком большой.");t.value="";return}var rd=new FileReader();rd.onload=function(){ioS(mergeIn(String(rd.result),1))};rd.onerror=function(){ioS("Не удалось прочитать файл.")};rd.readAsText(f);t.value="";return}
 if(t.id=="bw"){var b=gv(t.value);if(b>20&&b<300){BW=b;sp("gp-bw",{v:b})}t.value=fm(BW);return}
-if(t.dataset.n){sv(t.dataset.n,{t:t.value});var dp=$("#dp");if(dp)dp.textContent=dayText(cur)||"Пока нет записей."}else if(t.tagName=="INPUT"&&t.dataset.k){var s=ld(t.dataset.k);s.w=t.value;sv(t.dataset.k,s);var nw=t.value&&t.parentNode.querySelector(".nw");if(nw)nw.textContent="Вес записан"}});
+if(t.dataset.n){sv(t.dataset.n,{t:t.value});var dp=$("#dp");if(dp)dp.textContent=dayText(cur)||"Пока нет записей."}else if(t.tagName=="INPUT"&&t.dataset.k){var s=ld(t.dataset.k);s.w=t.value;sv(t.dataset.k,s);var nw=t.parentNode.querySelector(".nw");if(nw)nw.textContent=t.value?"Вес записан":"Вес не записан"}});
 function sth(){var m=TH[ti],h=document.documentElement;if(m=="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",m);sp("gp-th",{v:ti});var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=getComputedStyle(h).getPropertyValue("--bg").trim()||"#e9ebee"}
 function tight(){var ew=innerWidth/ui;document.body.classList.toggle("tight",!wide.matches&&ew<360);document.body.classList.toggle("nstg",!wide.matches&&ew<340)}function sui(){document.documentElement.style.setProperty("--ui",ui);sp("gp-ui",{v:ui});tight()}addEventListener("resize",function(){tight();barUpd()});
 document.addEventListener("visibilitychange",function(){if(document.hidden){if(isTxt(document.activeElement))fsave(document.activeElement);navSave()}else{syR(0);if(iv)tick();newDay()}});addEventListener("storage",function(e){if(!e.key||e.key=="gpST")syR(1)});addEventListener("pagehide",function(){if(isTxt(document.activeElement))fsave(document.activeElement);navSave()});
