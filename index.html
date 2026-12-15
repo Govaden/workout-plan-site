@@ -735,9 +735,9 @@ d=Math.min(a.getBoundingClientRect().bottom+10-$("#tb").getBoundingClientRect().
 function rest(s,id,n){bst="rest";BX=id;BN=n;tm=s;ps=0;BD=cur;clearInterval(iv);anc();iv=setInterval(tick,1000);barUpd()}
 function tmOn(t){return !!t.s||t.a!=null}
 function tmEl(t){return(t.a||0)+(t.s?Math.max(0,Math.floor((Date.now()-t.s)/1000)):0)}
-/* only looked at: put back what was there before (nothing, or a reset with its time), so that an import still brings the real time */
-function tmDrop(k,t){var T=GS["m|ts"]=GS["m|ts"]||{};if(t.q>1){GS[k]={};T[k]=t.q}else{delete GS[k];delete T[k]}GS["m|t"]=Date.now();pl()}
-function tmSync(){sy();var onS=sess&&!wide.matches,i,k,t;for(i=0;i<NS;i++){k=key(i,"tm");t=tmFix(k,ld(k));if(t.s&&t.d==null&&!(onS&&i==cur)){if(t.q&&!nD(i)&&!cnt(key(i,"wu"))&&!cnt(key(i,"st"))&&tmEl(t)<120)tmDrop(k,t);else{t.a=tmEl(t);t.s=0;delete t.q;sv(k,t)}}}
+/* only looked at: nothing done and under 2 minutes. The time is kept on pause, but it stays out of backups and gives way to an imported one (q: when the record was saved before the look, 1: there was none) */
+function tmLook(i,t){return !!t.q&&!nD(i)&&!cnt(key(i,"wu"))&&!cnt(key(i,"st"))&&tmEl(t)<120}
+function tmSync(){sy();var onS=sess&&!wide.matches,i,k,t;for(i=0;i<NS;i++){k=key(i,"tm");t=tmFix(k,ld(k));if(t.s&&t.d==null&&!(onS&&i==cur)){if(!tmLook(i,t))delete t.q;t.a=tmEl(t);t.s=0;sv(k,t)}}
 if(onS){k=key(cur,"tm");t=ld(k);if(!t.s&&t.a!=null&&t.d==null&&!fd(cur)){t.s=Date.now();sv(k,t)}}}
 function tmNote(i,s){var t=ld(key(i,"tm"));if(wide.matches||t.s||t.a==null||t.d!=null||fd(i))return"";return '<div class="tpn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><div><b>Таймер тренировки на паузе · '+fT(tmEl(t))+'</b>'+(s?'':'<span>Он снова пойдёт, когда вы вернётесь на экран тренировки.</span>')+'</div></div>'}
 /* time not shown on screen: after the app was closed it does not count (5 s for a reload), in the background up to an hour does */
@@ -747,8 +747,8 @@ setInterval(tmv,1000);
 /* ---------- export / import ---------- */
 function dayText(i){var t=i%2?"B":"A",w=Math.floor(i/3)+1,p=ph(w),Q=[];
 S(t,i).forEach(function(r){var e=EX[r[0]],s=ld(key(i,r[0])),c=0,m;for(m in s.d||{})if(s.d[m])c++;if(c||s.w)Q.push(" - "+e[0]+" (план "+(r[2]||e[3]||(r[1]?p.m:p.a))+"): выполнено "+c+" подх."+(s.w&&NW.indexOf(r[0])<0?", вес "+s.w+" кг":""))});
-NT.forEach(function(q,ni){var nt=ld(key(i,q[0])).t;if(nt)Q.push(" Заметка ("+["разминка","основная часть","растяжка"][ni]+"): "+nt)});
-var ts=tmDur(ld(key(i,"tm")));if(ts>=60)Q.push(" Время тренировки: "+Math.round(ts/60)+" мин");
+NT.forEach(function(q,ni){var nt=(ld(key(i,q[0])).t||"").trim();if(nt)Q.push(" Заметка ("+["разминка","основная часть","растяжка"][ni]+"):\n"+nt)});
+var ts=ld(key(i,"tm"));ts=tmLook(i,ts)?0:tmDur(ts);if(ts>=60)Q.push(" Время тренировки: "+Math.round(ts/60)+" мин");
 var kd=kcDay(i);if(kd.total>0)Q.push(" Калории: ≈ "+k5(kd.total)+" ккал");
 return Q.length?[(w>NW2?"Цикл 2, неделя ":"Неделя ")+wl(w)+", "+wd(dt(i))+" "+dm(dt(i))+", день "+t+" ("+p.t+"):"].concat(Q).join("\n"):""}
 function exp(){var o=["План: цикл 1 (11 нед.) + цикл 2 (9 нед.), перерыв до 11.01.2027, цикл 2 стартует во вторник 12 января (9 недель, первая неделя на 85-90% весов). Выгрузка: "+new Date().toLocaleDateString("ru-RU")],i,x;
@@ -757,7 +757,7 @@ return o.length>1?o.join("\n"):o[0]+"\nПока нет записей."}
 function wipe(){GS={"m|t":Date.now()};pl();render(true)}
 /* a running stopwatch goes into the backup as elapsed time, its start time means nothing later or on another phone */
 function tmStop(t,v){if(t.s)t.a=v;t.s=0;delete t.q}
-function pack(){sy();var g=JSON.parse(JSON.stringify(GS)),i,t;for(i=0;i<NS;i++){t=g[key(i,"tm")];if(t&&t.s)tmStop(t,tmEl(t))}return JSON.stringify({app:"strength-plan",format:1,exported:new Date().toISOString(),data:g})}
+function pack(){sy();var g=JSON.parse(JSON.stringify(GS)),T=g["m|ts"]||{},i,k,t;for(i=0;i<NS;i++){k=key(i,"tm");t=g[k];if(t&&tmLook(i,t)){if(t.q>1){g[k]={};T[k]=t.q}else{delete g[k];delete T[k]}}else if(t&&(t.s||t.q))tmStop(t,tmEl(t))}return JSON.stringify({app:"strength-plan",format:1,exported:new Date().toISOString(),data:g})}
 function dl(){var b=new Blob([pack()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="strength-log-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
 /* by date inside the cycle; in the break a skipped workout of cycle 1 comes first, then cycle 2. Workouts of cycle 2 done ahead of their date are passed over */
 function ahead(i,n){return fin(i)&&(dt(i)>n||fd(i)&&((GS["m|ts"]||{})[key(i,"fin")]||0)<+n)}
@@ -768,7 +768,7 @@ function mergeIn(txt,f){var o,er=f?"Ошибка: в файле нет данн�
 if(!o||o.app!=="strength-plan"||!o.data||typeof o.data!=="object")return er;sy();
 var had=false,q;for(q=0;q<NS&&!had;q++)had=fd(q)||nD(q)>0||cnt(key(q,"wu"))>0||cnt(key(q,"st"))>0;var d=o.data,rts=d["m|ts"]&&typeof d["m|ts"]==="object"?d["m|ts"]:{},lts=GS["m|ts"]=GS["m|ts"]||{},n=0,k;
 for(k in d){q=+k.split("|")[1];if(!/^gp\|\d{1,3}\|[a-z]{2,4}\d?$/.test(k)||q>=NC+3&&q<100+NC||q>=100+NS||!d[k]||typeof d[k]!=="object")continue;
-var r=+rts[k]||0,l=+lts[k]||0;if(!(k in GS)||r>l){if(/tm$/.test(k)&&d[k].s)tmStop(d[k],d[k].a||0);GS[k]=mg(d[k],GS[k]);lts[k]=r;n++}else{q=JSON.stringify(GS[k]);if(JSON.stringify(mg(GS[k],d[k]))!=q)n++}}
+var r=+rts[k]||0,l=+lts[k]||0,lq=/tm$/.test(k)&&ld(k).q;if(lq)l=lq>1?lq:-1;if(!(k in GS)||r>l){if(/tm$/.test(k)&&d[k].s)tmStop(d[k],d[k].a||0);GS[k]=mg(d[k],GS[k]);lts[k]=r;n++}else{q=JSON.stringify(GS[k]);if(JSON.stringify(mg(GS[k],d[k]))!=q)n++}}
 GS["m|t"]=Date.now();pl();if(n&&!had)cur=todayIdx();var msg=n?"Импортировано записей: "+n:"Новых данных нет: всё уже актуально.";render(true);return msg}
 function ioT(m){var x=$("#io");if(x){x.textContent=m;x.className=/^(Ошибка|Файл слишком|Не удалось|Копирование не)/.test(m)?"er":""}return x}
 function ioS(m){var x=ioT(m),r;if(!x)return;r=x.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-100)x.scrollIntoView({block:"center"})}
